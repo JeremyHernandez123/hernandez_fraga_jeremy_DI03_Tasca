@@ -4,10 +4,23 @@
  */
 package reloj;
 
+import java.util.EventObject;
+
 /**
  *
  * @author jerem
  */
-public class AlarmaEvent {
+public class AlarmaEvent extends EventObject{
+    
+    private String mensaje; 
+    
+    public AlarmaEvent(Object source, String mensaje) {
+        super(source);
+        this.mensaje = mensaje; 
+    }
+
+    public String getMensaje() {
+        return mensaje;
+    }
     
 }
