@@ -4,6 +4,8 @@
  */
 package prueba;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author jerem
@@ -28,21 +30,112 @@ public class FormularioPrueba extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
+        buttonGroup2 = new javax.swing.ButtonGroup();
+        jButtonCrearAlarma = new javax.swing.JButton();
+        relojDigital1 = new reloj.RelojDigital();
+        jRadioButtonFormat24h = new javax.swing.JRadioButton();
+        jRadioButtonFormat12h = new javax.swing.JRadioButton();
+        jSpinnerHora = new javax.swing.JSpinner();
+        jSpinnerMinuto = new javax.swing.JSpinner();
+        jTextFieldMensaje = new javax.swing.JTextField();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jButtonCrearAlarma.setText("Crear Alarma");
+        jButtonCrearAlarma.addActionListener(this::jButtonCrearAlarmaActionPerformed);
+
+        relojDigital1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        relojDigital1.addAlarmaListener(this::relojDigital1AlarmaActiva);
+
+        buttonGroup1.add(jRadioButtonFormat24h);
+        jRadioButtonFormat24h.setText("Format 24h ");
+        jRadioButtonFormat24h.addActionListener(this::jRadioButtonFormat24hActionPerformed);
+
+        buttonGroup1.add(jRadioButtonFormat12h);
+        jRadioButtonFormat12h.setText("Format 12h");
+        jRadioButtonFormat12h.addActionListener(this::jRadioButtonFormat12hActionPerformed);
+
+        jSpinnerHora.setModel(new javax.swing.SpinnerNumberModel(0, 0, 23, 1));
+
+        jSpinnerMinuto.setModel(new javax.swing.SpinnerNumberModel(0, 0, 59, 1));
+
+        jTextFieldMensaje.addActionListener(this::jTextFieldMensajeActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(91, 91, 91)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jButtonCrearAlarma, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(67, 67, 67)
+                        .addComponent(relojDigital1, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jSpinnerHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jRadioButtonFormat24h, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(38, 38, 38)
+                                .addComponent(jRadioButtonFormat12h, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(24, 24, 24)
+                                .addComponent(jSpinnerMinuto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addComponent(jTextFieldMensaje))
+                .addContainerGap(61, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(39, 39, 39)
+                .addComponent(relojDigital1, javax.swing.GroupLayout.DEFAULT_SIZE, 64, Short.MAX_VALUE)
+                .addGap(27, 27, 27)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jRadioButtonFormat24h)
+                    .addComponent(jRadioButtonFormat12h))
+                .addGap(32, 32, 32)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jSpinnerHora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jSpinnerMinuto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(19, 19, 19)
+                .addComponent(jTextFieldMensaje, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButtonCrearAlarma)
+                .addGap(26, 26, 26))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButtonCrearAlarmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCrearAlarmaActionPerformed
+        // TODO add your handling code here:
+        relojDigital1.setHoraAlarma((Integer) jSpinnerHora.getValue());
+        relojDigital1.setMinutoAlarma((Integer) jSpinnerMinuto.getValue());
+        relojDigital1.setMensaje(jTextFieldMensaje.getText());
+        relojDigital1.setAlarmaActiva(true);
+    }//GEN-LAST:event_jButtonCrearAlarmaActionPerformed
+
+    private void jRadioButtonFormat24hActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButtonFormat24hActionPerformed
+        // TODO add your handling code here:
+        relojDigital1.setFormato24Horas(true);
+    }//GEN-LAST:event_jRadioButtonFormat24hActionPerformed
+
+    private void jRadioButtonFormat12hActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButtonFormat12hActionPerformed
+        // TODO add your handling code here:
+        relojDigital1.setFormato24Horas(false);
+    }//GEN-LAST:event_jRadioButtonFormat12hActionPerformed
+
+    private void jTextFieldMensajeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldMensajeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextFieldMensajeActionPerformed
+
+    private void relojDigital1AlarmaActiva(reloj.AlarmaEvent evt) {//GEN-FIRST:event_relojDigital1AlarmaActiva
+        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this, relojDigital1.getMensaje()); 
+    }//GEN-LAST:event_relojDigital1AlarmaActiva
 
     /**
      * @param args the command line arguments
@@ -70,5 +163,14 @@ public class FormularioPrueba extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.ButtonGroup buttonGroup2;
+    private javax.swing.JButton jButtonCrearAlarma;
+    private javax.swing.JRadioButton jRadioButtonFormat12h;
+    private javax.swing.JRadioButton jRadioButtonFormat24h;
+    private javax.swing.JSpinner jSpinnerHora;
+    private javax.swing.JSpinner jSpinnerMinuto;
+    private javax.swing.JTextField jTextFieldMensaje;
+    private reloj.RelojDigital relojDigital1;
     // End of variables declaration//GEN-END:variables
 }
