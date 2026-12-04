@@ -4,9 +4,11 @@
  */
 package reloj;
 
+import java.util.List;
 import java.awt.event.ActionListener;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import javax.swing.JLabel;
 import javax.swing.Timer;
 
@@ -16,14 +18,17 @@ import javax.swing.Timer;
  */
 public class RelojDigital extends JLabel {
     private Timer reloj; 
-    private boolean formato24Horas; 
+    private boolean formato24Horas = true; 
     private boolean alarmaActiva; 
+    private boolean alarmaYaDisparada = false; 
     private int horaAlarma; 
     private int minutoAlarma; 
-    private String mensaje; 
+    private String mensaje = "Alarma"; 
+    private List<AlarmaListener> listenerLlista = new ArrayList<>();  
     
     public RelojDigital(){
-        reloj = new Timer(1000, e -> actualizarHora()); 
+        actualizarHora();
+        reloj = new Timer(1000, e -> {actualizarHora(); comprobarAlarma();}); 
         reloj.start();
     }
     
@@ -40,12 +45,41 @@ public class RelojDigital extends JLabel {
         setText(horaTexto);
     }
     
+    public void addAlarmaListener(AlarmaListener l){
+        listenerLlista.add(l); 
+    }
+    
+    public void removeAlarmaListener(AlarmaListener l){
+        listenerLlista.remove(l); 
+    }
+    
+    private void disparaAlarma(){
+        AlarmaEvent event = new AlarmaEvent(this, mensaje); 
+        for(AlarmaListener alarma : listenerLlista){
+            alarma.alarmaActiva(event);
+        }
+    }
+    
+    private void comprobarAlarma(){
+        LocalTime time = LocalTime.now(); 
+        int hora = time.getHour(); 
+        int minuto = time.getMinute(); 
+        if(hora == horaAlarma && minuto == minutoAlarma && alarmaActiva){
+            if(!alarmaYaDisparada){
+                disparaAlarma();
+                alarmaYaDisparada = true; 
+            }    
+        } else {
+            alarmaYaDisparada = false; 
+        }
+    }
     public boolean isFormato24Horas() {
         return formato24Horas;
     }
 
     public void setFormato24Horas(boolean formato24Horas) {
         this.formato24Horas = formato24Horas;
+        actualizarHora(); 
     }
 
     public boolean isAlarmaActiva() {
@@ -61,7 +95,9 @@ public class RelojDigital extends JLabel {
     }
 
     public void setHoraAlarma(int horaAlarma) {
-        this.horaAlarma = horaAlarma;
+        if(horaAlarma >= 0 && horaAlarma <= 23){
+            this.horaAlarma = horaAlarma;
+        }
     }
 
     public int getMinutoAlarma() {
@@ -69,7 +105,9 @@ public class RelojDigital extends JLabel {
     }
 
     public void setMinutoAlarma(int minutoAlarma) {
-        this.minutoAlarma = minutoAlarma;
+        if(minutoAlarma >= 0 && minutoAlarma <= 59){
+            this.minutoAlarma = minutoAlarma;
+        }
     }
 
     public String getMensaje() {
